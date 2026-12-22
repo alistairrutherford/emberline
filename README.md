@@ -79,6 +79,8 @@ Flight tuning lives in `Flight` in `emberline/sim/player.py`, and the camera's i
 | Weaver | 5 | Strings threads around lanterns | Cut them, or kill it |
 | Bellmaw | 6 | Swallows shots and spits them back | Fire as it breathes out |
 
+![Wave 6: a bellmaw, a pink toothed ring, holds its mouth wide open and swallows the courier's shot. A siphon drifts beside it, above a lit lantern.](docs/bellmaw.png)
+
 You start with three flares and gain one with each extra life. Slipstreaming builds heat: using it
 again too soon stalls the engine for two seconds.
 
