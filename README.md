@@ -108,3 +108,7 @@ Settings, Privacy & Security.
 - `emberline/settings.py`: saved settings and best runs
 - `packaging/`: icon and Mac app build
 - `emberline/app.py`: window, main loop, recovery after a lost GPU device
+
+## Licence
+
+Emberline is released under the [MIT licence](LICENSE). The libraries it uses have their own.
