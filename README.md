@@ -69,6 +69,8 @@ Flight tuning lives in `Flight` in `emberline/sim/player.py`, and the camera's i
 
 ## Creatures
 
+![Wave 7: a red needler closes in from the left while a pink weaver, on the right, trails a new thread from the web it has strung. The courier fires between them, above a lit lantern.](docs/creatures.png)
+
 | Creature | From wave | What it does | Answer |
 |---|---|---|---|
 | Undertow | 2 | Comes if you linger, and drags you in | Outrun it |
