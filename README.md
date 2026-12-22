@@ -3,6 +3,8 @@
 An original arcade shooter about guarding living lanterns in a dark, ring-shaped sea.
 Written in Python with WebGPU (`wgpu`), running as a desktop app.
 
+![The courier fires at a siphon draining a lantern, beside a violet rift. The scanner across the top glows orange where lanterns are in danger.](docs/screenshot.png)
+
 **Version 1.0.** All eight planned milestones are done.
 
 ## How to play
