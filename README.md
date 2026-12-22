@@ -69,8 +69,6 @@ Flight tuning lives in `Flight` in `emberline/sim/player.py`, and the camera's i
 
 ## Creatures
 
-![Wave 7: a red needler closes in from the left while a pink weaver, on the right, trails a new thread from the web it has strung. The courier fires between them, above a lit lantern.](docs/creatures.png)
-
 | Creature | From wave | What it does | Answer |
 |---|---|---|---|
 | Undertow | 2 | Comes if you linger, and drags you in | Outrun it |
@@ -79,11 +77,16 @@ Flight tuning lives in `Flight` in `emberline/sim/player.py`, and the camera's i
 | Weaver | 5 | Strings threads around lanterns | Cut them, or kill it |
 | Bellmaw | 6 | Swallows shots and spits them back | Fire as it breathes out |
 
-![Wave 3: the undertow, a huge blue whirlpool, reaches for the courier as it thrusts away. The screen warns: undertow, fly. Ahead are a loose ember, a lit lantern and a siphon.](docs/undertow.png)
-
-![Wave 4: a shoal of ten pale blue fish gathers behind and above the courier, which is firing towards a siphon draining a lantern. A violet rift glows below.](docs/shoal.png)
-
-![Wave 6: a bellmaw, a pink toothed ring, holds its mouth wide open and swallows the courier's shot. A siphon drifts beside it, above a lit lantern.](docs/bellmaw.png)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/undertow.png" alt="Wave 3: the undertow, a huge blue whirlpool, reaches for the courier as it thrusts away. The screen warns: undertow, fly. Ahead are a loose ember, a lit lantern and a siphon."><br>Undertow</td>
+    <td width="50%"><img src="docs/creatures.png" alt="Wave 7: a red needler closes in from the left while a pink weaver, on the right, trails a new thread from the web it has strung. The courier fires between them, above a lit lantern."><br>Needler (left) and weaver (right)</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/shoal.png" alt="Wave 4: a shoal of ten pale blue fish gathers behind and above the courier, which is firing towards a siphon draining a lantern. A violet rift glows below."><br>Shoal</td>
+    <td width="50%"><img src="docs/bellmaw.png" alt="Wave 6: a bellmaw, a pink toothed ring, holds its mouth wide open and swallows the courier&#x27;s shot. A siphon drifts beside it, above a lit lantern."><br>Bellmaw</td>
+  </tr>
+</table>
 
 You start with three flares and gain one with each extra life. Slipstreaming builds heat: using it
 again too soon stalls the engine for two seconds.
