@@ -12,7 +12,8 @@ Written in Python with WebGPU (`wgpu`), running as a desktop app.
 - Siphons drain the ten lanterns, then carry each stolen ember to a violet rift in the seabed.
 - Shoot a fleeing siphon to free its ember, and catch the ember before it burns out.
 - Carry it to any dark lantern to light it again.
-- Each lantern powers its stretch of the scanner. Lose one and you are blind there.
+- Each lantern powers its stretch of the scanner. Lose one and you are blind there: that
+  stretch goes black, with a dim ring where the unlit lantern stands.
 - Touching any creature, thread or barb costs a life. You start with three and earn another
   every 15,000 points.
 - Clear a wave for a bonus per lit lantern. The rifts also give back one lost ember, or three if

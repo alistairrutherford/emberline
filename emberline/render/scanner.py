@@ -1,7 +1,7 @@
 """The scanner: a shallow arc showing the whole ring, centred on the camera.
 
-Each lantern powers its own stretch. Where one is out, the arc is dark and shows nothing.
-In a full blackout the only thing bright enough to show is an ember.
+Each lantern powers its own stretch. Where one is out, the arc is dark and shows only a dim
+ring where the lantern stands. In a full blackout embers show too.
 """
 
 import numpy as np
@@ -17,6 +17,7 @@ CELLS = 100
 MIDDLE_Y = 470.0
 HALF_H = 42.0
 SAG = 26.0  # how far the ends hang below the middle
+UNLIT = (*(c * 0.45 for c in LANTERN[:3]), 1.0)
 
 
 def visible(game: Game, x: float) -> bool:
@@ -69,7 +70,11 @@ def draw_scanner(
             spot = _place(float(delta(camera, x)), (LOWEST + HIGHEST) / 2, half_w)
             batch.add(Shape.ORB, spot, (3, 3), RIFT, glow=6.0)
     for lantern in game.lanterns:
-        blip(lantern, LANTERN, 3.2)
+        if lantern.lit:
+            blip(lantern, LANTERN, 3.2)
+        else:  # shows why the stretch is dark, and where to take an ember
+            spot = _place(float(delta(camera, lantern.x)), lantern.y, half_w)
+            batch.add(Shape.RING, spot, (6.0, 6.0), UNLIT)
     for siphon in game.siphons:
         fleeing = siphon.mood is Mood.FLEE
         pulse = 4.5 + 1.5 * np.sin(game.time * 16) if fleeing else 3.0

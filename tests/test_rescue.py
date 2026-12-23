@@ -1,6 +1,7 @@
 import pytest
 
-from emberline.render.scanner import visible
+from emberline.render.scanner import draw_scanner, visible
+from emberline.render.shapes import Shape, ShapeBatch
 from emberline.sim import rules
 from emberline.sim.autopilot import autopilot
 from emberline.sim.entities import Beam, Ember, Event, Mood, Siphon
@@ -94,6 +95,27 @@ def test_full_rescue(game):
     p.x, p.y = other.x, other.y
     run_until(game, Event.RELIT, 1)
     assert other.lit and not lantern.lit and not game.embers
+
+
+def test_scanner_rings_only_the_unlit_lanterns(game):
+    def count(shape):
+        batch = ShapeBatch()
+        draw_scanner(game, batch, game.player.x, 1.0, 960.0)
+        return int((batch.active["kind"] == shape).sum())
+
+    assert count(Shape.RING) == 0
+    for i in (2, 3):
+        game.lanterns[i].lit, game.lanterns[i].light = False, 0.0
+    hidden = count(Shape.ORB)
+    assert count(Shape.RING) == 2
+    game.siphons.append(Siphon(game.lanterns[2].x + 200, 200.0))
+    assert count(Shape.ORB) == hidden  # the ring gives away nothing else
+    game.reveal = 1.0
+    assert count(Shape.RING) == 2 and count(Shape.ORB) > hidden  # still out while a flare burns
+    game.reveal = 0.0
+    for lantern in game.lanterns:
+        lantern.lit = False
+    assert count(Shape.RING) == 10
 
 
 def test_killing_a_draining_siphon_saves_the_lantern(game):
