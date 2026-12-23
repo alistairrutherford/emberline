@@ -14,6 +14,7 @@ from emberline.settings import KEEP_SCORES, Scores, Settings
 from emberline.sim import rules
 from emberline.sim.entities import Ember, Mood, Siphon
 from emberline.sim.game import Game
+from emberline.sim.player import Controls
 from emberline.ui.draw import draw_menu
 from emberline.ui.menu import TITLES, Menu
 
@@ -87,6 +88,39 @@ def test_new_keys_reach_the_controls():
     assert not keyboard.sample().fire
     keyboard.press("X")
     assert keyboard.sample().fire
+
+
+# Starting from a later wave
+
+
+def test_a_run_can_start_from_the_last_wave_reached(menu):
+    assert menu.rows()[0].label == "PLAY"
+    menu.settings.reached = 7
+    assert menu.rows()[0].label == "PLAY"  # off until asked for
+    choose(menu, "SETTINGS")
+    choose(menu, "START FROM")
+    assert menu.settings.resume and menu.changed
+    assert "7" in menu.rows()[menu.cursor].value
+    menu.press("back")
+    assert choose(menu, "PLAY FROM WAVE 7") == "start"
+
+
+def test_the_wave_reached_is_saved_and_kept_sensible(tmp_path):
+    Settings(resume=True, reached=9).save(tmp_path)
+    assert Settings.load(tmp_path).resume and Settings.load(tmp_path).reached == 9
+    for saved, expected in ((0, 1), (-4, 1), ("9", 1), (True, 1), (10**9, 999)):
+        (tmp_path / "settings.json").write_text(json.dumps({"reached": saved}))
+        assert Settings.load(tmp_path).reached == expected
+
+
+@pytest.mark.parametrize("wave", [1, 6, 12, 999])
+def test_a_later_start_matches_that_wave(wave):
+    game = Game(start_wave=wave)
+    assert game.wave == game.start_wave == wave and game.score == 0
+    assert game.lives == Game().lives
+    assert game.plan == rules.wave_plan(wave)
+    for _ in range(600):
+        game.step(Controls())
 
 
 # Best runs
@@ -175,7 +209,10 @@ def test_every_screen_draws_and_fits(menu, view_w):
     for i in range(KEEP_SCORES):
         menu.scores.add("standard", 9_999_999 - i, 40, 90)
     menu.place, menu.notice = 1, "NOTICE"
+    menu.settings.resume, menu.settings.reached = True, 999
     for screen in TITLES:
+        if screen == "over":  # the longer of its two messages
+            menu.place, menu.ranked = None, False
         batch = ShapeBatch(8192)
         game = Game()
         game.siphons[0].mood = Mood.FLEE  # brings up the longest hint

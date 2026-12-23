@@ -51,6 +51,7 @@ Every key and gamepad button above except M and Escape can be changed under Sett
 | Threat markers | One ring marks a danger, two rings an ember, so colour is not needed |
 | Automatic fire | Fires without holding a button |
 | Hints | Tells you what to do next in the first two waves |
+| Start from | Wave 1, or the last wave you reached. Only runs from wave 1 count as best runs |
 
 Settings and best runs are saved in `~/Library/Application Support/Emberline` on a Mac,
 `%APPDATA%\\Emberline` on Windows and `~/.local/share/emberline` on Linux. Set `EMBERLINE_HOME` to

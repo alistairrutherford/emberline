@@ -35,6 +35,9 @@ def draw_menu(menu: Menu, batch: ShapeBatch, view_w: float) -> None:
         _draw_scores(menu, batch)
     elif screen == "over" and menu.place:
         draw_text(batch, f"NUMBER {menu.place} OF YOUR BEST RUNS", 0, 130, 5.0, LANTERN, 0.5)
+    elif screen == "over" and not menu.ranked:
+        text = "ONLY RUNS FROM WAVE 1 COUNT AS BEST RUNS"
+        draw_text(batch, text, 0, 130, 5.0, TEXT, 0.5)
     _draw_rows(menu, batch, top)
     if menu.notice:
         draw_text(batch, menu.notice, 0, -470, 4.5, EMBER, 0.5)

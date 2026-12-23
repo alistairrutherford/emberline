@@ -14,7 +14,7 @@ from .sim.rules import DIFFICULTIES
 
 log = logging.getLogger("emberline")
 KEEP_SCORES = 8
-RANGES = {"volume": (0, 10), "glow": (0, 10), "speed": (50, 100)}
+RANGES = {"volume": (0, 10), "glow": (0, 10), "speed": (50, 100), "reached": (1, 999)}
 
 
 def data_folder() -> Path:
@@ -59,6 +59,8 @@ class Settings:
     markers: bool = False  # rings around threats, so colour is not needed
     auto_fire: bool = False
     hints: bool = True
+    resume: bool = False  # start runs from the last wave reached, not wave 1
+    reached: int = 1
     briefed: bool = False  # has seen how to play
     keys: dict = field(default_factory=lambda: deepcopy(DEFAULT_KEYS))
     buttons: dict = field(default_factory=lambda: dict(DEFAULT_BUTTONS))

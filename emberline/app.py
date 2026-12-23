@@ -101,7 +101,8 @@ class App:
         """Begin again on the same seabed, so the GPU copy of it stays valid."""
         self.runs += 1
         difficulty = self.settings.difficulty if self.playing else "standard"
-        self.game = Game(spawn_seed=self.runs, difficulty=difficulty)
+        wave = self.settings.reached if self.playing and self.settings.resume else 1
+        self.game = Game(spawn_seed=self.runs, difficulty=difficulty, start_wave=wave)
         self.sparks = Sparks(0.4 if self.settings.calm else 1.0)
         self.sound = Soundscape(self.mixer)
         self.over_time = 0.0
@@ -242,7 +243,11 @@ class App:
             self.canvas.close()
 
     def _step(self) -> None:
+        wave = self.game.wave
         self.game.step(self._controls())
+        if self.playing and self.game.wave > wave:  # saved now, in case the player quits mid-run
+            self.settings.reached = self.game.wave
+            self.settings.save(self.folder)
         self.sparks.step(self.game)
         if self.playing or self.demo:
             self.sound.step(self.game)
@@ -255,9 +260,11 @@ class App:
                 self._new_game()
         elif before <= OVER_DELAY < self.over_time:
             game = self.game
-            self.menu.place = self.scores.add(
-                game.difficulty, game.score, game.wave, self.settings.speed
-            )
+            self.menu.place, self.menu.ranked = None, game.start_wave == 1
+            if self.menu.ranked:
+                self.menu.place = self.scores.add(
+                    game.difficulty, game.score, game.wave, self.settings.speed
+                )
             self.menu.show_only("over")
 
     def _recover(self, error: Exception) -> None:

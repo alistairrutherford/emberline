@@ -71,7 +71,13 @@ def between(mover: Mover, alpha: float) -> tuple[float, float]:
 
 
 class Game:
-    def __init__(self, seed: int = 1, spawn_seed: int = 1, difficulty: str = "standard"):
+    def __init__(
+        self,
+        seed: int = 1,
+        spawn_seed: int = 1,
+        difficulty: str = "standard",
+        start_wave: int = 1,
+    ):
         self.difficulty = difficulty
         self.terrain = Terrain(seed)
         self.rng = np.random.default_rng(spawn_seed)
@@ -114,7 +120,8 @@ class Game:
         self.hoard_timer = rules.HOARD_DELAY
         self.rest = 0.0  # seconds left between waves
         self.bonus = self.returned = 0  # results of the last wave
-        self._start_wave(1)
+        self.start_wave = start_wave
+        self._start_wave(start_wave)
 
     @property
     def time(self) -> float:

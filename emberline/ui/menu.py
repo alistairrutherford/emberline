@@ -38,6 +38,7 @@ class Menu:
         self.notice = ""
         self.changed = False  # set when settings need saving
         self.place: int | None = None  # where the last run came in the table
+        self.ranked = True  # whether the last run could enter the table
         self.result: str | None = None
 
     @property
@@ -127,8 +128,10 @@ class Menu:
         self._finish("start")()
 
     def _title_rows(self) -> list[Row]:
+        s = self.settings
+        play = f"PLAY FROM WAVE {s.reached}" if s.resume and s.reached > 1 else "PLAY"
         return [
-            Row("PLAY", choose=self._play),
+            Row(play, choose=self._play),
             self._difficulty_row(),
             Row("BEST RUNS", choose=self._go("scores")),
             Row("HOW TO PLAY", choose=self._go("help")),
@@ -163,6 +166,7 @@ class Menu:
 
     def _settings_rows(self) -> list[Row]:
         s = self.settings
+        start = f"LAST WAVE {s.reached}" if s.resume else "WAVE 1"
         return [
             Row("VOLUME", str(s.volume), adjust=self._slide("volume", 1)),
             Row("GLOW", str(s.glow), adjust=self._slide("glow", 1)),
@@ -171,6 +175,7 @@ class Menu:
             Row("THREAT MARKERS", _on(s.markers), adjust=self._flip("markers")),
             Row("AUTOMATIC FIRE", _on(s.auto_fire), adjust=self._flip("auto_fire")),
             Row("HINTS", _on(s.hints), adjust=self._flip("hints")),
+            Row("START FROM", start, adjust=self._flip("resume")),
             Row("CONTROLS", choose=self._go("controls")),
             Row("BACK", choose=self.back),
         ]
