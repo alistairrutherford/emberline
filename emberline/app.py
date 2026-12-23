@@ -167,6 +167,7 @@ class App:
     def _poll_gamepad(self) -> None:
         pad = self.gamepad
         pad.poll()
+        self.menu.button_names = pad.names
         if self.menu.capturing:
             for button in sorted(pad.pressed)[:1]:
                 self.menu.capture_button(button)

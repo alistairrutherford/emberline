@@ -34,6 +34,7 @@ class Menu:
         self.settings, self.scores = settings, scores
         self.stack = ["title"]
         self.cursors = {"title": 0}
+        self.button_names = BUTTON_NAMES  # as printed on the connected gamepad
         self.capturing: str | None = None  # the action waiting for a new key
         self.notice = ""
         self.changed = False  # set when settings need saving
@@ -185,7 +186,7 @@ class Menu:
         for action in ACTIONS:
             value = " / ".join(key_name(k) for k in self.settings.keys[action])
             if action in self.settings.buttons:
-                value += f" + {BUTTON_NAMES[self.settings.buttons[action]]}"
+                value += f" + {self.button_names[self.settings.buttons[action]]}"
             if action == self.capturing:
                 value = "PRESS A KEY"
             rows.append(Row(ACTION_NAMES[action], value, choose=self._capture(action)))

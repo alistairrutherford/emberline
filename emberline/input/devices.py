@@ -35,6 +35,11 @@ BUTTON_NAMES = (
     "A", "B", "X", "Y", "LB", "RB", "BACK", "START", "GUIDE", "L STICK", "R STICK",
     "PAD UP", "PAD RIGHT", "PAD DOWN", "PAD LEFT",
 )  # fmt: skip
+PLAYSTATION_NAMES = (
+    "CROSS", "CIRCLE", "SQUARE", "TRIANGLE", "L1", "R1", "SHARE", "OPTIONS", "PS", "L3", "R3",
+    "PAD UP", "PAD RIGHT", "PAD DOWN", "PAD LEFT",
+)  # fmt: skip
+SONY = "4c05"  # vendor 0x054C, as written in a joystick GUID
 
 
 def key_name(key: str) -> str:
@@ -97,10 +102,21 @@ def _read_pad():
     return glfw.get_gamepad_state(glfw.JOYSTICK_1) or None
 
 
+def _read_guid() -> str:
+    guid = glfw.get_joystick_guid(glfw.JOYSTICK_1) or b""
+    return guid.decode() if isinstance(guid, bytes) else guid
+
+
+def button_names(guid: str) -> tuple[str, ...]:
+    """What the buttons are called on the controller with this GUID."""
+    return PLAYSTATION_NAMES if guid[8:12].lower() == SONY else BUTTON_NAMES
+
+
 class Gamepad:
-    def __init__(self, bindings: dict[str, int] | None = None, read=_read_pad):
+    def __init__(self, bindings: dict[str, int] | None = None, read=_read_pad, guid=_read_guid):
         self.bindings = bindings or DEFAULT_BUTTONS
-        self.read = read
+        self.read, self.guid = read, guid
+        self.names = BUTTON_NAMES
         self.state = None
         self.down: set[int] = set()
         self.pressed: set[int] = set()  # newly pressed at the last poll
@@ -110,6 +126,7 @@ class Gamepad:
     def poll(self) -> None:
         """Call once per frame."""
         self.state = self.read()
+        self.names = button_names(self.guid()) if self.state else BUTTON_NAMES
         down = {i for i, on in enumerate(self.state.buttons) if on} if self.state else set()
         self.pressed, self.down = down - self.down, down
         x, y = self._direction() if self.state else (0.0, 0.0)

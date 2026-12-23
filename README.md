@@ -38,7 +38,7 @@ Written in Python with WebGPU (`wgpu`), running as a desktop app.
 | P, or Start on a gamepad | Pause |
 | Escape | Pause, or go back in a menu |
 
-Every key and gamepad button above except M and Escape can be changed under Settings, Controls.
+Every key and gamepad button above except M and Escape can be changed under Settings, Controls. With a PlayStation controller connected, that screen uses its button names: A is Cross, B is Circle, X is Square and Start is Options.
 
 ## Options
 

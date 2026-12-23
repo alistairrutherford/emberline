@@ -6,7 +6,14 @@ from types import SimpleNamespace
 import glfw
 import pytest
 
-from emberline.input.devices import ACTIONS, DEFAULT_KEYS, Gamepad, Keyboard
+from emberline.input.devices import (
+    ACTIONS,
+    BUTTON_NAMES,
+    DEFAULT_KEYS,
+    PLAYSTATION_NAMES,
+    Gamepad,
+    Keyboard,
+)
 from emberline.render.hud import current_hint
 from emberline.render.shapes import Shape, ShapeBatch
 from emberline.render.view import Style, draw_game
@@ -235,7 +242,7 @@ def test_every_screen_draws_and_fits(menu, view_w):
 
 def test_gamepad_steers_menus_and_flight():
     state = SimpleNamespace(buttons=[0] * 15, axes=[0.0, 0.0, 0.0, 0.0, -1.0, -1.0])
-    pad = Gamepad(read=lambda: state)
+    pad = Gamepad(read=lambda: state, guid=lambda: "")
     pad.poll()
     assert not pad.moves and not pad.sample().fire
     state.axes[glfw.GAMEPAD_AXIS_LEFT_Y] = 1.0  # stick pulled down
@@ -250,6 +257,27 @@ def test_gamepad_steers_menus_and_flight():
     pad.read = lambda: None  # unplugged
     pad.poll()
     assert pad.sample().y == 0 and not pad.sample().fire
+
+
+def test_button_names_match_the_connected_gamepad(menu):
+    state = SimpleNamespace(buttons=[0] * 15, axes=[0.0, 0.0, 0.0, 0.0, -1.0, -1.0])
+    guids = {
+        "030000004c050000c405000000010000": PLAYSTATION_NAMES,  # DualShock 4
+        "030000005e0400008e02000000000000": BUTTON_NAMES,  # Xbox 360
+        "": BUTTON_NAMES,
+    }
+    for guid, names in guids.items():
+        pad = Gamepad(read=lambda: state, guid=lambda guid=guid: guid)
+        pad.poll()
+        assert pad.names == names
+        pad.read = lambda: None  # unplugged
+        pad.poll()
+        assert pad.names == BUTTON_NAMES
+    menu.open("controls")
+    assert menu.rows()[ACTIONS.index("fire")].value.endswith("+ A")
+    menu.button_names = PLAYSTATION_NAMES
+    values = [menu.rows()[ACTIONS.index(a)].value for a in ("fire", "flare", "slip", "pause")]
+    assert [v.split(" + ")[1] for v in values] == ["CROSS", "CIRCLE", "SQUARE", "OPTIONS"]
 
 
 # Difficulty, hints and accessibility
