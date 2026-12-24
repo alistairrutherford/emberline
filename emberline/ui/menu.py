@@ -177,6 +177,7 @@ class Menu:
             Row("AUTOMATIC FIRE", _on(s.auto_fire), adjust=self._flip("auto_fire")),
             Row("HINTS", _on(s.hints), adjust=self._flip("hints")),
             Row("START FROM", start, adjust=self._flip("resume")),
+            Row("FULL SCREEN", _on(s.full_screen), adjust=self._flip("full_screen")),
             Row("CONTROLS", choose=self._go("controls")),
             Row("BACK", choose=self.back),
         ]

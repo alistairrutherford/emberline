@@ -61,6 +61,7 @@ class Settings:
     hints: bool = True
     resume: bool = False  # start runs from the last wave reached, not wave 1
     reached: int = 1
+    full_screen: bool = False
     briefed: bool = False  # has seen how to play
     keys: dict = field(default_factory=lambda: deepcopy(DEFAULT_KEYS))
     buttons: dict = field(default_factory=lambda: dict(DEFAULT_BUTTONS))

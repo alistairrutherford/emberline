@@ -12,6 +12,7 @@ import wgpu
 from .audio.mixer import Mixer, Output
 from .audio.soundscape import Soundscape
 from .audio.synth import make_loops, make_sounds
+from .fullscreen import FullScreen
 from .input.devices import Gamepad, Keyboard, combine
 from .render.offscreen import render_image, save_png
 from .render.renderer import VIEW_HEIGHT, Renderer, request_device
@@ -58,6 +59,7 @@ class App:
             max_fps=1000,
             vsync=vsync,
         )
+        self.full_screen = FullScreen(self.canvas._window)
         self.context = self.canvas.get_context("wgpu")
         self.folder = data_folder()
         self.settings = Settings.load(self.folder)
@@ -133,6 +135,8 @@ class App:
         self.gamepad.bindings = s.buttons
         self.sparks.amount = 0.4 if s.calm else 1.0
         self.renderer.set_bloom(s.glow / 10)
+        if self.full_screen.set(s.full_screen):
+            self.focused = False  # focus may flicker during the change, which should not pause
 
     # Input
 
@@ -140,6 +144,11 @@ class App:
         key = event["key"].lower()
         if self.menu.capturing:
             self.menu.capture_key(key)
+            self._do(None)
+        elif key == "f11":
+            self.full_screen.asked = self.full_screen.on
+            self.settings.full_screen = not self.full_screen.on
+            self.menu.changed = True
             self._do(None)
         elif key == "m":
             self.muted = not self.muted
@@ -213,6 +222,8 @@ class App:
         elapsed, self.last = now - self.last, now
         self._record(elapsed)
         self._poll_gamepad()
+        if self.canvas.get_closed():  # quit with the gamepad
+            return
         self._check_focus()
 
         frozen = bool(self.menu.stack) and self.playing and not self.game.over

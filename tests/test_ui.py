@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import glfw
 import pytest
 
+from emberline.fullscreen import overlap
 from emberline.input.devices import (
     ACTIONS,
     BUTTON_NAMES,
@@ -235,6 +236,26 @@ def test_every_screen_draws_and_fits(menu, view_w):
         assert abs(text["pos"][:, 0]).max() < view_w - 10 and abs(text["pos"][:, 1]).max() < 530, (
             screen
         )
+
+
+# Full screen
+
+
+def test_full_screen_is_a_saved_setting(menu, tmp_path):
+    assert not menu.settings.full_screen
+    choose(menu, "SETTINGS")
+    choose(menu, "FULL SCREEN")
+    assert menu.settings.full_screen and menu.changed
+    menu.settings.save(tmp_path)
+    assert Settings.load(tmp_path).full_screen
+    assert not menu.settings.bind_key("fire", "F11")
+
+
+def test_full_screen_uses_the_monitor_showing_most_of_the_window():
+    left, right = (0, 0, 1920, 1080), (1920, 0, 2560, 1440)
+    window = (1800, 100, 1280, 720)
+    assert overlap(window, right) > overlap(window, left) > 0
+    assert overlap((-900, 0, 800, 600), left) == 0
 
 
 # Gamepad, through a stand-in for the hardware

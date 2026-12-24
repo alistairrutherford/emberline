@@ -23,7 +23,7 @@ DEFAULT_BUTTONS = {
     "slip": glfw.GAMEPAD_BUTTON_X,
     "pause": glfw.GAMEPAD_BUTTON_START,
 }
-RESERVED_KEYS = {"escape", "enter", "m"}  # always mean the same thing
+RESERVED_KEYS = {"escape", "enter", "m", "f11"}  # always mean the same thing
 DEAD_ZONE = 0.22
 
 KEY_NAMES = {

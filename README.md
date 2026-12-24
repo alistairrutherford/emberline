@@ -32,6 +32,11 @@ silently and says `PortAudio library not found`. On Ubuntu or Debian:
 
 The Mac and Windows versions of the sound library include PortAudio.
 
+If the window has no title bar and the game prints `Failed to initialize GTK`, press F11 for full
+screen, or start it in X11 mode to get the title bar back:
+
+    PYGLFW_LIBRARY_VARIANT=x11 uv run emberline
+
 | Input | Action |
 |---|---|
 | Left / Right, or A / D | Turn and thrust |
@@ -43,10 +48,11 @@ The Mac and Windows versions of the sound library include PortAudio.
 | Gamepad A or right trigger | Fire |
 | Gamepad B / X | Flare / slipstream |
 | M | Mute |
+| F11 | Full screen, or back to a window |
 | P, or Start on a gamepad | Pause |
 | Escape | Pause, or go back in a menu |
 
-Every key and gamepad button above except M and Escape can be changed under Settings, Controls. With a PlayStation controller connected, that screen uses its button names: A is Cross, B is Circle, X is Square and Start is Options.
+Every key and gamepad button above except M, F11 and Escape can be changed under Settings, Controls. With a PlayStation controller connected, that screen uses its button names: A is Cross, B is Circle, X is Square and Start is Options.
 
 ## Options
 
@@ -58,6 +64,7 @@ Every key and gamepad button above except M and Escape can be changed under Sett
 | Calm effects | Stops blinking, softens the flare and thins out sparks |
 | Threat markers | One ring marks a danger, two rings an ember, so colour is not needed |
 | Automatic fire | Fires without holding a button |
+| Full screen | The same as F11, and remembered for next time. On a Mac, F11 may show the desktop instead, so use this |
 | Hints | Tells you what to do next in the first two waves |
 | Start from | Wave 1, or the last wave you reached. Only runs from wave 1 count as best runs |
 
