@@ -25,6 +25,13 @@ Written in Python with WebGPU (`wgpu`), running as a desktop app.
 
     uv run emberline
 
+On Linux, including WSL on Windows, sound also needs the PortAudio library. Without it the game runs
+silently and says `PortAudio library not found`. On Ubuntu or Debian:
+
+    sudo apt install libportaudio2 libasound2-plugins
+
+The Mac and Windows versions of the sound library include PortAudio.
+
 | Input | Action |
 |---|---|
 | Left / Right, or A / D | Turn and thrust |
