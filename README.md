@@ -32,10 +32,9 @@ silently and says `PortAudio library not found`. On Ubuntu or Debian:
 
 The Mac and Windows versions of the sound library include PortAudio.
 
-If the window has no title bar and the game prints `Failed to initialize GTK`, press F11 for full
-screen, or start it in X11 mode to get the title bar back:
-
-    PYGLFW_LIBRARY_VARIANT=x11 uv run emberline
+On a Linux desktop that uses Wayland, the game runs in X11 mode when it can, because full screen and
+the title bar are more reliable there. To use Wayland anyway, start it with
+`PYGLFW_LIBRARY_VARIANT=wayland`.
 
 | Input | Action |
 |---|---|

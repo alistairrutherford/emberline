@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import glfw
 import pytest
 
+from emberline import choose_window_system
 from emberline.fullscreen import overlap
 from emberline.input.devices import (
     ACTIONS,
@@ -256,6 +257,20 @@ def test_full_screen_uses_the_monitor_showing_most_of_the_window():
     window = (1800, 100, 1280, 720)
     assert overlap(window, right) > overlap(window, left) > 0
     assert overlap((-900, 0, 800, 600), left) == 0
+
+
+@pytest.mark.parametrize(
+    "platform, env, expected",
+    [
+        ("linux", {"DISPLAY": ":0", "XDG_SESSION_TYPE": "wayland"}, "x11"),
+        ("linux", {"XDG_SESSION_TYPE": "wayland"}, None),  # X11 is not available
+        ("linux", {"DISPLAY": ":0", "PYGLFW_LIBRARY_VARIANT": "wayland"}, "wayland"),
+        ("darwin", {"DISPLAY": ":0"}, None),
+    ],
+)
+def test_linux_prefers_x11_unless_told_otherwise(platform, env, expected):
+    choose_window_system(platform, env)
+    assert env.get("PYGLFW_LIBRARY_VARIANT") == expected
 
 
 # Gamepad, through a stand-in for the hardware
